@@ -44,9 +44,11 @@ repositories {
 }
 
 dependencies {
+
 	// Spring Boot
 	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
 	implementation 'org.springframework.boot:spring-boot-starter-validation'
+
 
 	// Lombok
 	compileOnly 'org.projectlombok:lombok'
@@ -55,26 +57,34 @@ dependencies {
 	// Database
 	runtimeOnly 'org.postgresql:postgresql'
 
-	// Testing - Spring Boot
-	testImplementation 'org.springframework.boot:spring-boot-starter-data-jpa-test'
-	testImplementation 'org.springframework.boot:spring-boot-starter-validation-test'
+	dependencies {
+		// ... (Spring Boot, Lombok, Database) ...
 
-	// Testing - Testcontainers
-	testImplementation 'org.springframework.boot:spring-boot-testcontainers'
-	testImplementation 'org.testcontainers:testcontainers-junit-jupiter'
-	testImplementation 'org.testcontainers:testcontainers-postgresql'
+		// TESTING - CORREGIDO
+		testImplementation 'org.springframework.boot:spring-boot-starter-test'
+		testImplementation 'org.springframework.boot:spring-boot-test-autoconfigure'
 
-	// Testing - JUnit 5
-	testImplementation 'org.junit.jupiter:junit-jupiter-api'
-	testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine'
-	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+		// Testing - Testcontainers (los dejamos por si acaso)
+		testImplementation 'org.springframework.boot:spring-boot-testcontainers'
+		testImplementation 'org.testcontainers:testcontainers-junit-jupiter'
+		testImplementation 'org.testcontainers:testcontainers-postgresql'
 
-	// Testing - Mockito
-	testImplementation 'org.mockito:mockito-core'
-	testImplementation 'org.mockito:mockito-junit-jupiter'
+		// Testing - JUnit 5
+		testImplementation 'org.junit.jupiter:junit-jupiter-api'
+		testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine'
+		testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 
-	// Mockito Agent (JDK 21+)
-	mockitoAgent('org.mockito:mockito-core') { transitive = false }
+		// Testing - Mockito
+		testImplementation 'org.mockito:mockito-core'
+		testImplementation 'org.mockito:mockito-junit-jupiter'
+
+		// Mockito Agent
+		mockitoAgent('org.mockito:mockito-core') { transitive = false }
+
+		// implementacion H2 para pruebas ya que no
+		// levante docker ni database , no lo conecte....
+		testRuntimeOnly 'com.h2database:h2'
+	}
 }
 
 tasks.named('test') {
